@@ -1,0 +1,11 @@
+homepage: "https://stefanoghisoni.it"
+documentation: "https://github.com/Stefano-Ghisoni/geo-phone-match-normalizer/blob/5eef62d22a02257dd284e80da879a87aed5f5350/README.md"
+versions:
+  # Latest version
+  - sha: REPLACE_WITH_FULL_40_CHARACTER_COMMIT_SHA
+    changeNotes: |2
+      Initial release.
+      - Per-platform formatting of country, region, city, postal code and street.
+      - Offline ISO 3166-2 region decoding (237 countries and territories, 3,807 subdivisions).
+      - Country-aware phone parsing with digits-only or E.164 output.
+      - Destination-aware source priority: a value that cannot be formatted yields to the next source.
