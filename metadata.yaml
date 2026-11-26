@@ -2,7 +2,7 @@ homepage: "https://stefanoghisoni.it"
 documentation: "https://github.com/Stefano-Ghisoni/geo-phone-match-normalizer#readme"
 versions:
   # Latest version
-  - sha: 75404825b0b20ec3fd1be032d25249a857564cc5
+  - sha: d99779e06d7d6f12146088ad15970fcb3dbe98f9
     changeNotes: |2
       Initial release.
       - Per-platform formatting of country, region, city, postal code and street.
