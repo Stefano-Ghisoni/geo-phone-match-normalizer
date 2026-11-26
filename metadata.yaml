@@ -2,6 +2,6 @@ homepage: "https://stefanoghisoni.it"
 documentation: "https://github.com/Stefano-Ghisoni/geo-phone-match-normalizer#readme"
 versions:
   # Latest version
-  - sha: 5eef62d22a02257dd284e80da879a87aed5f5350
+  - sha: 9b3d6fa6b44de60666054012dc73119dcfad9dbf
     changeNotes: |3
       Edited documentation URL
