@@ -1509,7 +1509,7 @@ scenarios:
 ___NOTES___
 
 Server-side normalizer for location and phone customer-information fields.
-Full documentation: https://github.com/stefanoghisoni-adv/sgtm-geo-phone-match-normalizer
+Full documentation: https://github.com/Stefano-Ghisoni/geo-phone-match-normalizer
 
 - No permissions, storage, cookies, logging or network requests.
 - Requires server container image 2.0.0 or newer (createRegex, testRegex).

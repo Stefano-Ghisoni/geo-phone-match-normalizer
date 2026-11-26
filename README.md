@@ -36,18 +36,31 @@ For example, with a Pinterest postal code, `SW1A 1AA` is not empty, but the nume
 
 If you only need to pick the first non-empty value of any kind, use a coalesce variable. This template is not designed for that.
 
-## How this differs from a phone formatter
+## How this differs from Stape's Phone Number Formatter
 
-A single-purpose phone formatter typically takes one value and an optional country and returns one E.164 string. This template includes phone preparation as one of its two data families.
+[Phone Number Formatter](https://github.com/stape-io/phone-number-formatter-variable) by Stape is a focused server-side variable: it takes a phone number and an optional country code and returns an E.164 value. If that is all you need, it is a simpler choice. This template solves a broader problem, preparing location and phone data for a specific destination.
+
+| Aspect | Stape Phone Number Formatter | This template |
+|---|---|---|
+| Scope | Phone numbers | Phone numbers and five location fields |
+| Inputs | One number and a country code | A preferred source plus any number of additional sources, and a default country |
+| Phone output | E.164 with `+` | Digits only or E.164, according to the destination, or original input |
+| National numbers | Removes spaces, hyphens and parentheses, removes the trunk prefix for listed countries, adds the calling code | Completes the number only when the result matches the general pattern of the default country |
+| Existing prefix | Recognises `+` or `00` followed by the calling code of the supplied country | Also recognises other international numbers marked with `+` or `00`, and unambiguous unmarked digits starting with the default country's calling code |
+| Unusable input | Little validation: text can be returned with a prefix | No value from that source, and the next one is evaluated |
+| No country supplied | Adds `+` to the number if missing | Accepts recognisable international numbers; national numbers produce no value |
+
+Both cover the basic case in the same way: `333 123 4567` with country `IT` becomes `+393331234567`. The differences appear with other inputs (see *Edge cases*).
+
+This comparison is based on the [public source code](https://github.com/stape-io/phone-number-formatter-variable/blob/main/template.tpl) of Stape's template as read on 26 November 2026. It may change in later versions.
+
+### Phone handling in this template
 
 | Aspect | What this template does |
 |---|---|
-| Plus sign | Follows the destination: digits only **without `+`** for Meta, ChatGPT Ads and Pinterest; E.164 **with `+`** for TikTok and Google Ads. |
-| Existing prefix | Recognises `+39`, `0039` and unmarked `39…` (against the default country), so the calling code is not added twice. |
 | Ambiguous digits | With default country `IT`, `3931234567` is a national mobile number that happens to start with `39`: it becomes `393931234567`. |
 | Foreign numbers | An explicit international prefix is kept, whatever the default country. |
 | Multiple sources | An invalid number yields to the next source. An explicit international number in any source takes precedence over national ones. |
-| Location data | The same variable template also prepares five location fields (see below). |
 
 | Input (default country `IT`) | Digits only | E.164 |
 |---|---|---|
@@ -98,9 +111,9 @@ All examples are actual outputs of the template.
 
 ### Edge cases
 
-The simple example above is the easy part. The table below compares this template, with **E.164** output, against plain prefixing: removing spaces, hyphens and parentheses, then adding the default country's calling code, or just `+` when no country is set.
+E.164 output of both templates. The Stape column is derived from reading its source code, not from running it; the results of this template were obtained by running it.
 
-| Input | Default country | Plain prefixing | This template |
+| Input | Country | Stape Phone Number Formatter | This template |
 |---|---|---|---|
 | `+44 7911 123456` | `IT` | `+39+447911123456` | `+447911123456` |
 | `393331234567` | `IT` | `+39393331234567` | `+393331234567` |
@@ -171,11 +184,11 @@ The template includes scenario tests covering platform formats, ISO decoding, sh
 
 Phone calling codes and general national patterns are a reduced snapshot (23 October 2026) derived from [Google libphonenumber](https://github.com/google/libphonenumber) `PhoneNumberMetadata.xml`. Copyright (C) 2009 The Libphonenumber Authors, licensed under the Apache License 2.0.
 
-Platform names are trademarks of their respective owners. This template is independent and is not affiliated with or endorsed by them.
+Platform and product names, including Stape, are the property of their respective owners. This template is independent and is not affiliated with or endorsed by them.
 
 ## Support
 
-Open an [issue](https://github.com/stefanoghisoni-adv/sgtm-geo-phone-match-normalizer/issues). Author: [Stefano Ghisoni](https://stefanoghisoni.it).
+Open an [issue](https://github.com/Stefano-Ghisoni/geo-phone-match-normalizer/issues). Author: [Stefano Ghisoni](https://stefanoghisoni.it).
 
 ## License
 
