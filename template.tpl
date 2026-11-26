@@ -591,10 +591,29 @@ function countryCode(value) {
   return isTwoLetters(lookup) && lookup !== 'zz' ? lookup : undefined;
 }
 
-// Embedded ISO 3166-2 style subdivision snapshot (no HTTP requests):
-// 237 countries and territories, 3,807 subdivisions with their labels.
-// Code keys are uppercase for case-insensitive matching; labels are unchanged.
+// Local ISO subdivision snapshot (no HTTP requests).
+// Includes 237 countries and territories and 3,807 subdivisions.
+// Code keys are uppercase for case-insensitive matching.
 // This reference is a snapshot: some administrative codes/names may be outdated.
+//
+// Source: iso-3166-2.json, https://github.com/olahol/iso-3166-2.json
+// (derived by its author from eQuest country and state codes).
+// Modified: compact layout; keys LY-Wu and LY-Ju changed to uppercase.
+// License: ISC, as declared by the source package.
+//
+// Copyright (c) Ola Holmström
+//
+// Permission to use, copy, modify, and/or distribute this software for any
+// purpose with or without fee is hereby granted, provided that the above
+// copyright notice and this permission notice appear in all copies.
+//
+// THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+// REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+// AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+// INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+// LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR
+// OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+// PERFORMANCE OF THIS SOFTWARE.
 var isoSubdivisionDataset = {
   "AF": {"name":"Afghanistan","divisions":{"AF-BDS":"Badakhshān","AF-BDG":"Bādghīs","AF-BGL":"Baghlān","AF-BAL":"Balkh","AF-BAM":"Bāmīān","AF-FRA":"Farāh","AF-FYB":"Fāryāb","AF-GHA":"Ghaznī","AF-GHO":"Ghowr","AF-HEL":"Helmand","AF-HER":"Herāt","AF-JOW":"Jowzjān","AF-KAB":"Kabul (Kābol)","AF-KAN":"Kandahār","AF-KAP":"Kāpīsā","AF-KNR":"Konar (Kunar)","AF-KDZ":"Kondoz (Kunduz)","AF-LAG":"Laghmān","AF-LOW":"Lowgar","AF-NAN":"Nangrahār (Nangarhār)","AF-NIM":"Nīmrūz","AF-ORU":"Orūzgān (Urūzgā","AF-PIA":"Paktīā","AF-PKA":"Paktīkā","AF-PAR":"Parwān","AF-SAM":"Samangān","AF-SAR":"Sar-e Pol","AF-TAK":"Takhār","AF-WAR":"Wardak (Wardag)","AF-ZAB":"Zābol (Zābul)"}},
   "AL": {"name":"Albania","divisions":{"AL-BR":"Berat","AL-BU":"Bulqizë","AL-DL":"Delvinë","AL-DV":"Devoll","AL-DI":"Dibër","AL-DR":"Durrës","AL-EL":"Elbasan","AL-FR":"Fier","AL-GR":"Gramsh","AL-GJ":"Gjirokastër","AL-HA":"Has","AL-KA":"Kavajë","AL-ER":"Kolonjë","AL-KO":"Korcë","AL-KR":"Krujë","AL-KC":"Kucovë","AL-KU":"Kukës","AL-LA":"Laç","AL-LE":"Lezhë","AL-LB":"Librazhd","AL-LU":"Lushnjë","AL-MM":"Malësia e Madhe","AL-MK":"Mallakastër","AL-MT":"Mat","AL-MR":"Mirditë","AL-PQ":"Peqin","AL-PR":"Përmet","AL-PG":"Pogradec","AL-PU":"Pukë","AL-SR":"Sarandë","AL-SK":"Skrapar","AL-SH":"Shkodër","AL-TE":"Tepelenë","AL-TR":"Tiranë","AL-TP":"Tropojë","AL-VL":"Vlorë"}},
